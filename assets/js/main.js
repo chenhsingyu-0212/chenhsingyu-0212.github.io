@@ -276,6 +276,9 @@
     function say() { if (bubble) bubble.textContent = LINES[(idx++) % LINES.length]; }
     say();
     if (cats) cats.addEventListener("mouseenter", say);
+    // on phones only one of them shows: pick a random cat for this visit
+    var kats = document.querySelectorAll(".kat");
+    if (kats.length) kats[Math.floor(Math.random() * kats.length)].classList.add("pick");
     document.querySelectorAll(".kat").forEach(function (kat) {
       kat.addEventListener("click", function (e) {
         kat.classList.remove("hop"); void kat.offsetWidth; kat.classList.add("hop");

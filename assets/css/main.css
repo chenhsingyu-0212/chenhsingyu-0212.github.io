@@ -382,6 +382,10 @@ a.cat-pill:hover{background:var(--accent);color:var(--paper)}
   transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 .kat:hover{transform:translateY(-6px)}
 .kat.hop{animation:hop .5s ease}
+@media (max-width:680px){
+  .cats{transform:scale(.8);transform-origin:bottom right}
+  .cats:has(.kat.pick) .kat:not(.pick){display:none}
+}
 @keyframes hop{0%,100%{transform:translateY(0)}42%{transform:translateY(-14px)}}
 
 /* fur palettes */
@@ -410,7 +414,7 @@ a.cat-pill:hover{background:var(--accent);color:var(--paper)}
 .s-big .ear.r{top:3px;right:15px;transform:rotate(14deg)}
 .s-big .eye.l{top:28px;left:20px}.s-big .eye.r{top:28px;right:20px}
 .s-big .muzzle{top:33px;left:22px;width:16px;height:11px}
-.s-big .nose{top:32px;left:27.5px}
+.s-big .nose{top:32px;left:27px}
 .s-big .tail{top:30px;left:41px;width:12px;height:36px}
 
 /* --- shape: small (thin + small, short tail) --- */
@@ -433,7 +437,7 @@ a.cat-pill:hover{background:var(--accent);color:var(--paper)}
 .s-tall .ear.l{top:5px;left:8px;transform:rotate(-16deg)}
 .s-tall .ear.r{top:5px;right:8px;transform:rotate(16deg)}
 .s-tall .eye.l{top:25px;left:12px}.s-tall .eye.r{top:25px;right:12px}
-.s-tall .muzzle{top:30px;left:14.5px;width:12px;height:8px}
+.s-tall .muzzle{top:30px;left:15px;width:12px;height:8px}
 .s-tall .nose{top:29px;left:18px}
 .s-tall .tail{top:30px;left:24px;width:10px;height:40px}
 /* tabby stripes */
