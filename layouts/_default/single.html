@@ -46,15 +46,11 @@
     {{ end }}
   </header>
 
-  {{ if and (eq .Section "posts") (gt (len .TableOfContents) 60) }}
-    <div class="toc">
-      <div class="toc-title">{{ T "on_this_page" }}</div>
-      {{ .TableOfContents }}
+  <div class="post-body">
+    {{ if eq .Section "posts" }}{{ partial "toc.html" . }}{{ end }}
+    <div class="prose">
+      {{ .Content }}
     </div>
-  {{ end }}
-
-  <div class="prose">
-    {{ .Content }}
   </div>
 
   {{ if or (eq .Section "research") (eq .Section "posts") (eq .Section "projects") }}
