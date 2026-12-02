@@ -2,7 +2,8 @@
 {{- range .Fragments.HeadingsMap -}}{{- if lt .Level $min -}}{{- $min = .Level -}}{{- end -}}{{- end -}}
 {{- $html := .Fragments.ToHTML $min (add $min 1) false -}}
 {{- if gt (len $html) 60 -}}
-<aside class="toc-wrap toc-v2">
+<button class="toc-fab" type="button" aria-controls="toc" aria-expanded="false" aria-label="{{ T "on_this_page" }}"><span class="toc-paw" aria-hidden="true"></span></button>
+<aside class="toc-wrap" id="toc">
   <div class="toc">
     <div class="toc-title"><span>{{ T "on_this_page" }}</span><span class="toc-pct">0%</span></div>
     <div class="toc-bar"><i></i><b class="toc-cat" aria-hidden="true"><span class="hcat"><svg viewBox="0 0 48 24" width="38" height="19"><path class="ct-tail" d="M13,14 C9,11 8,4 12,1" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="25" cy="13" rx="12" ry="5.5" fill="currentColor"/><circle cx="38" cy="10" r="5" fill="currentColor"/><path d="M33,6 L33,0.5 L38,4 Z" fill="currentColor"/><path d="M39,4 L42,-0.5 L43.5,6 Z" fill="currentColor"/><line class="ct-leg a" x1="19" y1="16" x2="19" y2="23" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line class="ct-leg b" x1="23" y1="16" x2="23" y2="23" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line class="ct-leg b" x1="30" y1="16" x2="30" y2="23" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line class="ct-leg a" x1="33" y1="16" x2="33" y2="23" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></b></div>
@@ -18,11 +19,14 @@
     if(!heads.length)heads=links.map(function(a){return a.hash?document.getElementById(decodeURIComponent(a.hash.slice(1))):null});
     var i=-1;
     heads.forEach(function(h,k){if(h&&h.getBoundingClientRect().top<120)i=k});
+    var de=document.documentElement;
+    if(de.scrollHeight-innerHeight-scrollY<4)heads.forEach(function(h,k){if(h&&h.getBoundingClientRect().top<innerHeight)i=k});
     links.forEach(function(a,k){a.classList.toggle('active',k===i);a.classList.toggle('done',k<i)});
     var sub=links[i]&&links[i].parentNode.parentNode.closest('li');if(sub){var t=sub.querySelector('a');t.classList.add('active');t.classList.remove('done')}
     var d=document.documentElement,max=d.scrollHeight-innerHeight,p=max>0?Math.min(100,Math.round(scrollY/max*100)):0;
     var bar=document.querySelector('.toc-bar i'),pct=document.querySelector('.toc-pct');
     if(bar)bar.style.width=p+'%';if(pct)pct.textContent=p+'%';
+    var fab=document.querySelector('.toc-fab');if(fab)fab.style.setProperty('--p',p);
     var cat=document.querySelector('.toc-cat');if(cat)cat.style.left='clamp(0px, calc('+p+'% - 33px), calc(100% - 38px))';
   }
   var walkT;
@@ -30,6 +34,14 @@
     spy();var c=document.querySelector('.toc-cat');if(!c)return;
     c.classList.add('walk');clearTimeout(walkT);walkT=setTimeout(function(){c.classList.remove('walk')},260);
   },{passive:true});document.addEventListener('DOMContentLoaded',spy);
+  var fab=document.querySelector('.toc-fab'),wrap=document.getElementById('toc');
+  if(fab&&wrap){
+    function setOpen(o){wrap.classList.toggle('open',o);fab.setAttribute('aria-expanded',o)}
+    fab.addEventListener('click',function(e){e.stopPropagation();setOpen(!wrap.classList.contains('open'))});
+    wrap.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false)});
+    document.addEventListener('click',function(e){if(!wrap.contains(e.target))setOpen(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+  }
 })();
 </script>
 {{- end -}}
